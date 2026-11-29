@@ -13,6 +13,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'kafka-order-services',
+    title: 'Kafka Order Services',
+    tagline: 'Three Java services that take an order, charge it and notify the customer through Kafka events, and cope when something fails.',
+    stack: ['Java 21', 'Spring Boot', 'Apache Kafka', 'PostgreSQL', 'Docker Compose', 'Testcontainers', 'GitHub Actions'],
+    image: '/img/kafka-orders.jpg',
+    repo: 'https://github.com/thiagoCardoso13/kafka-order-services',
+    problem:
+      'Services that talk through events fail in their own ways: the broker is down when an order arrives, the same event is delivered twice, or one bad message blocks the queue.',
+    solution: [
+      'Order, payment and notification services, each with its own database, that never call each other. Payments and e-mails are simulated.',
+      'A transactional outbox keeps accepting orders while Kafka is down and sends their events later.',
+      'Delivery is at least once, so consumers are idempotent: a repeated event gives one payment and one notification.',
+      'Failed messages are retried with growing delays and then kept in dead-letter topics.',
+      '35 automated tests against real Kafka and PostgreSQL containers, including end-to-end runs with a service down. It runs locally with Docker Compose; there is no hosted demo.',
+    ],
+    learned:
+      'Deciding what happens at each point of failure, and saying what the guarantees do not cover.',
+  },
+  {
     slug: 'csv-report-function',
     title: 'CSV Report Function',
     tagline: 'Upload a CSV and get back a PDF report with statistics and charts, from a serverless function.',
