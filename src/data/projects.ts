@@ -13,6 +13,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'csv-report-function',
+    title: 'CSV Report Function',
+    tagline: 'Upload a CSV and get back a PDF report with statistics and charts, from a serverless function.',
+    stack: ['Python', 'Serverless', 'AWS Lambda handler', 'Vercel', 'ReportLab', 'Docker', 'GitHub Actions'],
+    image: '/img/csv-report.jpg',
+    live: 'https://csv-report-function.vercel.app',
+    repo: 'https://github.com/thiagoCardoso13/csv-report-function',
+    problem:
+      'CSV files from real spreadsheets differ in separator, encoding and decimal mark, and an upload form open to anyone has to cope with files that are broken, huge or hostile.',
+    solution: [
+      'One handler written for AWS Lambda events builds the report. The live demo runs it on Vercel; the Lambda version is tested in the official AWS container image, locally and in CI, but is not deployed to AWS.',
+      'Delimiter, encoding and decimal mark are detected, so Spanish spreadsheets with 1,20 are read as numbers, while postal codes stay text.',
+      'Size and row limits, errors that name the line, user text escaped before it reaches the PDF, and no files saved by the application.',
+      '75 automated tests.',
+    ],
+    learned:
+      'Keeping the core free of cloud code so the same handler runs in two places, and treating every uploaded file as untrusted.',
+  },
+  {
     slug: 'energy-demand-forecast',
     title: 'Energy Demand Forecast',
     tagline: 'Every day it forecasts the next day of Spain\'s electricity demand, hour by hour, and records how close it was.',
