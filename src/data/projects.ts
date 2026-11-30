@@ -13,6 +13,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'costa-blanca-tourism',
+    title: 'Costa Blanca Tourism',
+    tagline: 'Who stays in the hotels of the Costa Blanca and how that has changed, from official figures that refresh themselves.',
+    stack: ['Python', 'pandas', 'Streamlit', 'Altair', 'INE open data', 'GitHub Actions'],
+    image: '/img/costa-blanca.jpg',
+    live: 'https://thiagocardoso13-costa-blanca-tourism-app-nobtcf.streamlit.app/',
+    repo: 'https://github.com/thiagoCardoso13/costa-blanca-tourism',
+    problem:
+      'Official tourism figures are published as separate series, with provisional values and a 2020 closure that turns careless year-on-year comparisons into nonsense.',
+    solution: [
+      'A weekly GitHub Actions job downloads 16 series from the Spanish statistics institute (INE) and commits them only when a figure changes; an update that would lose stored months is refused.',
+      'Checks stop on impossible values, the closure months are left out, only months that both years have are compared and occupancy rates are never added up.',
+      'January to October 2026 against 2019: overnight stays up 6.5%, with guests living abroad up 26.3% and residents of Spain down 15.1% (provisional figures, hotels only).',
+      'A Streamlit dashboard with 33 automated tests. Figures on international tourists and spending are labelled as being for the whole Comunitat Valenciana.',
+    ],
+    learned:
+      'Deciding what can honestly be compared before drawing it, and testing the start of a new year before it happens: that test found a bug.',
+  },
+  {
     slug: 'kafka-order-services',
     title: 'Kafka Order Services',
     tagline: 'Three Java services that take an order, charge it and notify the customer through Kafka events, and cope when something fails.',
