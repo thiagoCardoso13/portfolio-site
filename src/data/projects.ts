@@ -5,6 +5,7 @@ export interface Project {
   stack: string[];
   image: string;
   live?: string;
+  liveLabel?: string;
   repo: string;
   problem: string;
   solution: string[];
@@ -12,6 +13,26 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'elche-trains',
+    title: 'Elche Trains',
+    tagline: 'An Android app that shows the next trains from Elche to Alicante, whether they are late and when to leave.',
+    stack: ['Kotlin', 'Jetpack Compose', 'Android', 'Renfe open data', 'GTFS-Realtime', 'GitHub Actions'],
+    image: '/img/elche-trains.jpg',
+    live: 'https://github.com/thiagoCardoso13/elche-trains/releases/latest',
+    liveLabel: 'Download the APK',
+    repo: 'https://github.com/thiagoCardoso13/elche-trains',
+    problem:
+      'The national timetable is far too big for a phone, it only covers about a month, and a real-time feed that says nothing about a train does not mean the train is on time.',
+    solution: [
+      'A weekly GitHub Actions job reduces the national feed (about 309 MB unzipped) to line C1, a file of 93 kB that the app keeps for offline use and updates once a day.',
+      'Departures between four stations, favourite routes and a reminder to leave that survives a restart.',
+      'Delays, cancellations and notices from Renfe when reported; old delays are ignored and a train missing from the feed is not shown as on time.',
+      'A signed APK of 1.1 MB, published in GitHub Releases, with 30 automated tests of the logic. The screens were checked by hand on an emulator.',
+    ],
+    learned:
+      'Android background work and permissions, and showing only what the data really says.',
+  },
   {
     slug: 'costa-blanca-tourism',
     title: 'Costa Blanca Tourism',

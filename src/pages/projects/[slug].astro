@@ -12,7 +12,7 @@ const { p } = Astro.props;
     <h1>{p.title}</h1>
     <p class="lead">{p.tagline}</p>
     <div class="btn-row">
-      {p.live && <a class="btn" href={p.live}>Live demo</a>}
+      {p.live && <a class="btn" href={p.live}>{p.liveLabel ?? 'Live demo'}</a>}
       <a class="btn ghost" href={p.repo}>Code on GitHub</a>
     </div>
     <img class="hero-img" src={p.image} alt={`${p.title} screenshot`} />
