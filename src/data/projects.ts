@@ -14,6 +14,27 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'salon-booking',
+    title: 'Salon Booking',
+    tagline: 'Online booking for a small salon or clinic: clients pick a free time, the owner runs the agenda, and reminders go out the day before.',
+    stack: ['TypeScript', 'Next.js', 'PostgreSQL (Neon)', 'Drizzle ORM', 'Zod', 'Playwright', 'Vercel', 'GitHub Actions'],
+    image: '/img/salon-booking.jpg',
+    live: 'https://salon-booking-gamma-blond.vercel.app',
+    liveLabel: 'Try the booking page',
+    repo: 'https://github.com/thiagoCardoso13/salon-booking',
+    problem:
+      'Bookings by phone and message overlap, and a small business loses time and customers to double bookings and no-shows. Free times depend on who is working, how long the service takes, breaks, days off and daylight saving.',
+    solution: [
+      'A pure availability module computes free times from working hours, breaks, days off, service length and a rest buffer. It is tested on the days the clocks change, and a lint rule stops it from importing a framework or a database.',
+      'Two people can never get the same slot: the code checks it, and the database refuses overlaps with an exclusion constraint. A test fires 10 simultaneous requests for one slot over parallel connections and exactly one wins.',
+      'The owner area has the day and week agenda, moving and cancelling bookings, services, team, weekly hours and days off. It sits behind a signed, expiring cookie that every page and every server action checks, with a login throttle.',
+      'A confirmation email goes out after each booking and a daily cron sends the reminder the day before. Each reminder is claimed with one atomic update, so it is sent once, and a failed send is retried.',
+      '141 automated tests plus 7 end-to-end tests with Playwright against the production build and a real Postgres. The same store contract runs on three implementations: in memory, PGlite and Postgres. The owner area is not public, so it is shown in a recording on GitHub.',
+    ],
+    learned:
+      'Modelling time carefully (UTC, time zones, daylight saving), letting the database enforce the rule that matters, and testing the same behaviour against the real service instead of a stand-in.',
+  },
+  {
     slug: 'deadline-reminder-bot',
     title: 'Deadline Reminder Bot',
     tagline: 'A Telegram bot that remembers paperwork deadlines in Spain and messages you before they arrive, in English, Spanish or Portuguese.',
