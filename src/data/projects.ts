@@ -14,6 +14,27 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'deadline-reminder-bot',
+    title: 'Deadline Reminder Bot',
+    tagline: 'A Telegram bot that remembers paperwork deadlines in Spain and messages you before they arrive, in English, Spanish or Portuguese.',
+    stack: ['Python', 'Telegram Bot API', 'Vercel Functions', 'Turso (libSQL)', 'SQLite', 'GitHub Actions'],
+    image: '/img/deadline-reminder.jpg',
+    live: 'https://t.me/deadline_reminder_es_bot',
+    liveLabel: 'Open the bot on Telegram',
+    repo: 'https://github.com/thiagoCardoso13/deadline-reminder-bot',
+    problem:
+      'NIE, residence card renewals and appointments each have their own dates, and missing one costs weeks. A reminder has to arrive once, on time, and without keeping more personal data than it needs.',
+    solution: [
+      'Commands such as /add 2027-03-15 NIE renewal, with dates in ISO or day-first format, a list with the days left, and custom reminder days per deadline.',
+      'A daily job decides what is due: nothing fires the moment you save, missed days are covered by one message, overdue items get one notice, and a failed delivery is retried the next run.',
+      'Telegram retries webhooks, so every update is claimed once and a retry never repeats a command. Both endpoints check a secret before touching the database or the bot token.',
+      'Runs on free plans: Vercel functions and a daily cron, with a Turso database. It stores only the chat id, the language and what you type, and /forget erases it.',
+      '93 automated tests with no token and no network. Two problems only showed up in production, and the plan records both: dependencies are read from pyproject.toml, and Turso refuses PRAGMA writes.',
+    ],
+    learned:
+      'Webhooks and idempotency, serverless limits, and checking against the real service instead of trusting the tests alone.',
+  },
+  {
     slug: 'elche-trains',
     title: 'Elche Trains',
     tagline: 'An Android app that shows the next trains from Elche to Alicante, whether they are late and when to leave.',
