@@ -14,6 +14,27 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'padel-booking',
+    title: 'Padel Booking',
+    tagline: 'Court booking for a padel club: 90-minute slots, peak pricing, 10-minute holds, and open matches that fill up to four players.',
+    stack: ['C#', '.NET 10', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'React', 'TypeScript', 'Docker', 'Playwright', 'GitHub Actions'],
+    image: '/img/padel-booking.jpg',
+    live: 'https://padel-booking-dusky.vercel.app',
+    liveLabel: 'Try the demo',
+    repo: 'https://github.com/thiagoCardoso13/padel-booking',
+    problem:
+      'Two people must never get the same court, a held slot must not block it forever, and a half-empty match must free its court on time. I wanted to see how far I could push those rules into the database and the domain model, my first project in C# and .NET.',
+    solution: [
+      'A pure domain core (no dependencies) holds the rules: slots that follow club time through daylight-saving nights, peak pricing, a 24-hour cancellation policy, a 10-minute hold, and open matches with a level range and an automatic release 12 hours before the start.',
+      'PostgreSQL enforces the hard rule: an exclusion constraint makes overlapping bookings on a court impossible. A stress test with concurrent requests found a deadlock in that constraint, so writers now take a lock per court; the constraint stays as a backstop and the test stays in the suite.',
+      'Holds need no scheduler: reads treat a lapsed hold as free, and a background worker only tidies the stored state, sends reminders and retries mail through an outbox table, so a message is never lost and never sent for something that did not happen.',
+      'The React app has a court grid by day, a hold countdown, a matches board filtered by level and an owner agenda. Sign-in uses JWT with hashed passwords, rate limiting, and ownership checks (another player\'s booking looks like a missing one).',
+      '215 automated tests: domain rules, a real PostgreSQL in Docker for persistence and the API (including a 30-way race for one slot), the web app, and 8 Playwright journeys against the production Docker image. Deployed on Neon, Render and Vercel, all free tiers.',
+    ],
+    learned:
+      'Put the rule that must never break in the database, then prove it with a race test; a stress test found a bug that no reading of the code did. Also: say what you did not build (price editing, blocking a court) as plainly as what you did.',
+  },
+  {
     slug: 'open-prices-spain',
     title: 'Open Prices Spain',
     tagline: 'A data quality and coverage report on crowdsourced grocery prices in Spain: what the data can support, what it cannot, and where one more price helps most.',
