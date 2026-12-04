@@ -14,6 +14,27 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'open-prices-spain',
+    title: 'Open Prices Spain',
+    tagline: 'A data quality and coverage report on crowdsourced grocery prices in Spain: what the data can support, what it cannot, and where one more price helps most.',
+    stack: ['Python', 'Next.js', 'TypeScript', 'Open Food Facts API', 'Vercel', 'GitHub Actions'],
+    image: '/img/open-prices-spain.jpg',
+    live: 'https://open-prices-spain.vercel.app',
+    liveLabel: 'Open the report',
+    repo: 'https://github.com/thiagoCardoso13/open-prices-spain',
+    problem:
+      'I set out to track supermarket price history, but supermarket sites forbid scraping, and the open crowdsourced source turned out to hold only 1,220 prices for Spain. The useful question became what that data can actually support.',
+    solution: [
+      'A polite client reads every Spanish record of Open Prices with a User-Agent, pauses between pages, retries transient errors and stops if a record is from another country. That check exists because the API silently ignores a wrongly named filter: my first count of 353,000 Spanish prices was the worldwide total.',
+      'A pure Python core parses each record, merges chain banners, derives the province from the postcode, computes unit prices per kilo or litre, and flags quality problems such as prices not in euros, category prices with no product, missing package sizes and unit-price outliers.',
+      'The report shows that 832 of 1,220 records can be used to compare unit prices, that only 7 products have three observations (so a price history is impossible), that 13 products appear in more than one chain, and that Barcelona holds about 40% of the records.',
+      'A weekly GitHub Action rebuilds a small JSON snapshot and commits it only if it changed, and Vercel redeploys from it. No database and no secrets. The page is server-rendered, has light and dark themes, and each chart has a table view.',
+      '96 automated tests cover the parsing, the flags, the report figures, the client against a fake API, and the committed snapshot. The README keeps the history of the idea, including the dead ends.',
+    ],
+    learned:
+      'Check a number before building on it, let the data decide the scope instead of the other way round, and write down what a dataset cannot support as clearly as what it can.',
+  },
+  {
     slug: 'salon-booking',
     title: 'Salon Booking',
     tagline: 'Online booking for a small salon or clinic: clients pick a free time, the owner runs the agenda, and reminders go out the day before.',
