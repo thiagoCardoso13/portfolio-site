@@ -14,6 +14,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'llm-eval-harness',
+    title: 'LLM Evaluation Harness',
+    tagline: 'Tests for prompts: run them against datasets, compare two versions with statistics and fail the build on a real regression.',
+    stack: ['Python', 'SQLite', 'Gemini API', 'pytest', 'GitHub Actions', 'GitHub Pages'],
+    image: '/img/llm-eval-harness.jpg',
+    live: 'https://thiagocardoso13.github.io/llm-eval-harness/',
+    liveLabel: 'Read the report',
+    repo: 'https://github.com/thiagoCardoso13/llm-eval-harness',
+    problem:
+      'Changing a prompt or a model feels like an improvement until it silently breaks something. Two questions matter: did it get worse, and is that difference real or just noise on a small dataset?',
+    solution: [
+      'A small framework that runs a prompt against a model on a hand-labelled dataset, scores every answer (exact match, numbers, JSON fields, verifiable constraints, or a judge model with a rubric) and stores the runs in SQLite. Providers are Gemini and any OpenAI-compatible server, tested against a local fake server.',
+      'Two runs are compared case by case with McNemar\'s exact test and a bootstrap interval, so one flipped answer never fails the build and a real drop does. A case tagged critical fails the gate on its own. A missing or errored answer makes the comparison invalid instead of counting as wrong.',
+      'Every model answer from the real runs is committed, so CI re-scores everything with no key and no network, and the published report must match what the replay produces.',
+    ],
+    learned:
+      'On 36 cases, going from 100% to 94% is two answers, and the tool says it is not significant, which is the honest reading: my few-shot prompt did not beat the plain one. And the judge model ran out of free quota halfway, which is why errors need their own verdict.',
+  },
+  {
     slug: 'observability-stack',
     title: 'Observability Stack',
     tagline: 'Metrics, traces and logs for a real Spring Boot API, with SLO burn-rate alerts and one-command fault injection.',
