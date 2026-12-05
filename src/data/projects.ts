@@ -14,6 +14,26 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'telemetry-anomaly-detector',
+    title: 'Telemetry Anomaly Detector',
+    tagline: 'Streaming anomaly detection on Kafka for simulated test-bench telemetry, scored against labelled ground truth.',
+    stack: ['Python', 'Apache Kafka', 'NumPy', 'SciPy', 'FastAPI', 'SQLite', 'Streamlit', 'Docker', 'GitHub Actions'],
+    image: '/img/telemetry-anomaly-detector.jpg',
+    live: 'https://telemetry-anomaly-detector.streamlit.app/',
+    liveLabel: 'Try the demo',
+    repo: 'https://github.com/thiagoCardoso13/telemetry-anomaly-detector',
+    problem:
+      'Fixed alarm limits catch a value that crosses a line but miss a sensor that freezes, a slow drift, a noise burst or a level shift inside the limits. I wanted a detector that finds those as they happen, and a way to measure honestly how well it does.',
+    solution: [
+      'Each sensor gets a digital twin, a first-order lag driven by the commanded throttle. The measurement minus the twin is whitened and read by four streaming detectors (spike, CUSUM, flatline, noise), so the legitimate throttle steps in every run raise no alarm. The twin never reads past measurements, so a drift cannot be absorbed by the model.',
+      'A simulator generates runs with five labelled anomaly types, and each run is a slightly different unit, so the twin is never exact. Thresholds were tuned on training seeds; a held-out set was run once, after freezing them: 98% recall and 100% precision, against 33% and 92% recall for fixed limits and a rolling z-score, which flags every setpoint step.',
+      'On Kafka the detector keeps one small state per bench, commits input offsets only after its results are on the broker, and publishes events with deterministic ids so the alert sink drops duplicates. Bad frames go to a dead-letter topic with their position; a restart or a gap resets the twin without false alarms.',
+      'Unit tests cover the simulator, calibration, detectors, scoring and the app; integration tests run a real broker for restart without loss, dead letters, two benches and the path to the HTTP API. A Streamlit dashboard replays runs and lets you inject an anomaly.',
+    ],
+    learned:
+      'A model of the process beats a smarter detector on raw values, and an honest evaluation matters more than a high score: the data is synthetic and the twin matches the simulator, so I wrote down what that flatters, and a calibration error I could not remove, instead of tuning it away.',
+  },
+  {
     slug: 'padel-booking',
     title: 'Padel Booking',
     tagline: 'Court booking for a padel club: 90-minute slots, peak pricing, 10-minute holds, and open matches that fill up to four players.',
