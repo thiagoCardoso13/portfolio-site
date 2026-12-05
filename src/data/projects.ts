@@ -14,6 +14,23 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'observability-stack',
+    title: 'Observability Stack',
+    tagline: 'Metrics, traces and logs for a real Spring Boot API, with SLO burn-rate alerts and one-command fault injection.',
+    stack: ['OpenTelemetry', 'Prometheus', 'Grafana', 'Loki', 'Tempo', 'Alertmanager', 'Docker Compose', 'k6', 'Python', 'GitHub Actions'],
+    image: '/img/observability-stack.jpg',
+    repo: 'https://github.com/thiagoCardoso13/observability-stack',
+    problem:
+      'A service that seems fine is not the same as one that is fine. When a database slows down, the team needs to know whether users are hurting, where the time goes and what the code said, within minutes and without guessing.',
+    solution: [
+      'I instrumented my own Space Booking API without changing a line of its code: the OpenTelemetry Java agent is attached at start-up, and everything flows through a collector to Prometheus, Tempo and Loki. In Grafana a dot on the latency heatmap opens the trace of that request, and the trace links to its log lines.',
+      'Two SLOs, availability and latency, are defined in one YAML file. A generator turns them into recording rules and multi-window, multi-burn-rate alerts, so a one-minute blip does not page anyone and a real outage does. promtool unit tests prove each alert with synthetic series, and CI fails if the generated rules or the dashboards differ from their sources.',
+      'Toxiproxy sits between the app and PostgreSQL, so a script can add latency or cut the database. One verification script, run in CI, cuts the database for real and checks that the page fires about four minutes later, reaches Alertmanager and the webhook, and that failed requests show up as error traces.',
+    ],
+    learned:
+      'My own alert rules had a hole: a service that never failed has no 5xx series, so zero errors turned into no data and the alerts would have stayed silent. A unit test with no errors found it. Alerts need tests that include the quiet case.',
+  },
+  {
     slug: 'telemetry-anomaly-detector',
     title: 'Telemetry Anomaly Detector',
     tagline: 'Streaming anomaly detection on Kafka for simulated test-bench telemetry, scored against labelled ground truth.',
