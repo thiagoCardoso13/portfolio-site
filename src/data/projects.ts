@@ -14,6 +14,23 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'shortlink',
+    title: 'Shortlink',
+    tagline: 'A URL shortener in Go with a Redis cache, rate limiting and benchmarks you can rerun.',
+    stack: ['Go', 'PostgreSQL', 'Redis', 'Docker', 'GitHub Actions'],
+    image: '/img/shortlink.jpg',
+    repo: 'https://github.com/thiagoCardoso13/shortlink',
+    problem:
+      'A shortener is easy to write and easy to get wrong: hot keys, cache stampedes, writes on the redirect path, abuse of the create endpoint. The interesting question is how much the cache really buys, and the answer should be something anyone can measure.',
+    solution: [
+      'A small Go service on the standard library: random base62 codes or custom aliases, expiry, delete tokens stored only as hashes, 302 redirects. The redirect path goes through a cache with three interchangeable backends (none, a sharded in-process LRU, Redis), negative caching for unknown codes and request coalescing, so a cold popular link costs one database read, not hundreds.',
+      'Rate limiting is a token bucket per client IP, in memory or as a single Lua script in Redis so several instances share one budget. Clicks are counted in memory and written to PostgreSQL in one batched statement per second, so the redirect never waits on a write.',
+      'A load generator replays Zipf-distributed traffic against six configurations, with the database next to the app and 5 ms away through a delay proxy. Results, raw runs and the script that produced them are in the repository.',
+    ],
+    learned:
+      'With the database on the same machine, Redis bought nothing: a primary-key lookup costs about what a Redis read costs. With the database 5 ms away the same cache took the service from about 4,900 to over 120,000 requests per second. And an integration test caught a race my unit tests missed: 300 concurrent requests for one cold link caused two database reads instead of one.',
+  },
+  {
     slug: 'llm-eval-harness',
     title: 'LLM Evaluation Harness',
     tagline: 'Tests for prompts: run them against datasets, compare two versions with statistics and fail the build on a real regression.',
