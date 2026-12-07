@@ -14,6 +14,23 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'satellite-passes',
+    title: 'Satellite Passes',
+    tagline: 'When will a satellite fly over you? Pass predictions from public orbital data, with measured accuracy.',
+    stack: ['Python', 'SGP4', 'NumPy', 'FastAPI', 'Docker', 'GitHub Actions'],
+    image: '/img/satellite-passes.jpg',
+    repo: 'https://github.com/thiagoCardoso13/satellite-passes',
+    problem:
+      'Predicting a satellite pass is easy to demo and hard to trust: a wrong reference frame or a missed grazing pass still produces a convincing table. The accuracy has to be measured.',
+    solution: [
+      'Orbital elements come from CelesTrak in OMM format, cached and shown with their age. SGP4 propagation comes from the standard library for it; frame conversion, look angles, the search for rise, highest point and set, and the Earth shadow test are my own code.',
+      'A web page lists the next passes for any location, draws each one across the sky and shows the ground track on a map. Visible passes are the ones where the satellite is sunlit while your sky is dark.',
+      'The pass search is compared with Skyfield, an independent implementation: 8,913 passes across 171 satellites and four places, none missed and none extra, with rise and set times within half a second.',
+    ],
+    learned:
+      'My code was never the weak point: the data is. Compared with the ISS ephemeris NASA publishes, a prediction was off by about 2 seconds with fresh elements and about 30 seconds with ten-day-old ones.',
+  },
+  {
     slug: 'shortlink',
     title: 'Shortlink',
     tagline: 'A URL shortener in Go with a Redis cache, rate limiting and benchmarks you can rerun.',
