@@ -14,6 +14,23 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'gitops-platform',
+    title: 'GitOps Platform',
+    tagline: 'One command builds a Kubernetes cluster from code; from then on Git decides what runs.',
+    stack: ['Terraform', 'Kubernetes', 'Argo CD', 'Traefik', 'k6', 'GitHub Actions'],
+    image: '/img/gitops-platform.jpg',
+    repo: 'https://github.com/thiagoCardoso13/gitops-platform',
+    problem:
+      'A cluster that deploys an app once proves little. What matters is what happens on the next release, on a change made by hand and on a broken version.',
+    solution: [
+      'Terraform creates a local cluster, Argo CD and the secrets. Argo CD then deploys a URL shortener with PostgreSQL and Redis into staging and prod from Git, with non-root containers and network policies.',
+      'Scripted scenarios, rerun in CI on a cluster built from nothing, measure the behaviour: changes made by hand are undone, a crashing release leaves the old pods serving, and git revert restores it.',
+      'Releasing is a pull request that changes an image tag. No pipeline holds cluster credentials.',
+    ],
+    learned:
+      'Graceful shutdown in the app is not enough for a clean rolling update. Without a 5-second pause before stopping, 1,209 of 39,466 requests failed across 10 updates; with it, none of 40,006.',
+  },
+  {
     slug: 'satellite-passes',
     title: 'Satellite Passes',
     tagline: 'When will a satellite fly over you? Pass predictions from public orbital data, with measured accuracy.',
