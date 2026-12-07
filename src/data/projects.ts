@@ -19,6 +19,7 @@ export const projects: Project[] = [
     tagline: 'When will a satellite fly over you? Pass predictions from public orbital data, with measured accuracy.',
     stack: ['Python', 'SGP4', 'NumPy', 'FastAPI', 'Docker', 'GitHub Actions'],
     image: '/img/satellite-passes.jpg',
+    live: 'https://satellite-passes.onrender.com',
     repo: 'https://github.com/thiagoCardoso13/satellite-passes',
     problem:
       'Predicting a satellite pass is easy to demo and hard to trust: a wrong reference frame or a missed grazing pass still produces a convincing table. The accuracy has to be measured.',
