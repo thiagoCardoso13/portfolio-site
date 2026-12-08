@@ -14,6 +14,23 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'pr-review-agent',
+    title: 'PR Review Agent',
+    tagline: 'An LLM reviewer for pull requests, with a benchmark of how useful its comments are.',
+    stack: ['Python', 'Gemini', 'GitHub Actions', 'GitHub API', 'pytest'],
+    image: '/img/pr-review-agent.jpg',
+    repo: 'https://github.com/thiagoCardoso13/pr-review-agent',
+    problem:
+      'A bot that comments on every pull request is easy to build and easy to ignore. The question is how many of its comments are worth reading.',
+    solution: [
+      'A command line tool and GitHub Action that sends a diff to a model, drops comments pointing outside it and posts a review that never approves or blocks.',
+      'A benchmark of 30 diffs, 20 with a planted bug and 10 clean, measuring bugs caught, precision and noise for three prompting strategies on two models.',
+      'Model answers are recorded, and CI replays them to check that the published numbers reproduce.',
+    ],
+    learned:
+      'On the noisier model, plain prompting wrote one comment per clean diff, often about blank lines. Asking only for real defects and adding a verify pass cut that to 0.2. With 30 cases the intervals are wide.',
+  },
+  {
     slug: 'gitops-platform',
     title: 'GitOps Platform',
     tagline: 'One command builds a Kubernetes cluster from code; from then on Git decides what runs.',
