@@ -14,6 +14,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'chaos-lab',
+    title: 'Chaos Lab',
+    tagline: 'Breaks a Kafka order system on purpose, under load, and checks the databases afterwards.',
+    stack: ['Python', 'k6', 'Toxiproxy', 'Docker', 'Kafka', 'PostgreSQL'],
+    image: '/img/chaos-lab.jpg',
+    repo: 'https://github.com/thiagoCardoso13/chaos-lab',
+    demo: 'https://thiagocardoso13.github.io/chaos-lab/',
+    liveLabel: 'Read the report',
+    problem:
+      'A README can promise that a system survives a broker outage or a crash. Until someone breaks it under load and counts the orders, it is only a claim.',
+    solution: [
+      'Fourteen experiments, each a TOML file with a hypothesis, constant k6 load, timed faults (Toxiproxy for the network, Docker for processes) and expectations written before the run.',
+      'Checks read the three databases directly: no accepted order lost, one payment and one notification per order, nothing stuck, dead letters, time to recover.',
+      'A static report with a timeline chart per experiment; a rejected hypothesis is published as a finding.',
+    ],
+    learned:
+      'Thirteen hypotheses held, including a crash that published four events twice. The one that failed was a slow database: with 200 ms of latency the API had no backpressure and p95 went from 7 ms to 9.6 s.',
+  },
+  {
     slug: 'pr-review-agent',
     title: 'PR Review Agent',
     tagline: 'An LLM reviewer for pull requests, with a benchmark of how useful its comments are.',
