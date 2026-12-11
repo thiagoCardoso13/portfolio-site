@@ -14,6 +14,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'rent-price-model',
+    title: 'Catalonia Rent Forecast',
+    tagline: 'Forecasts next quarter\'s average rent per municipality from open data, and tests itself on quarters it never saw.',
+    stack: ['Python', 'scikit-learn', 'DVC', 'MLflow', 'FastAPI', 'Docker'],
+    image: '/img/rent-price-model.jpg',
+    repo: 'https://github.com/thiagoCardoso13/rent-price-model',
+    demo: 'https://thiagocardoso13.github.io/rent-price-model/',
+    liveLabel: 'Read the report',
+    problem:
+      'The open rent data for Catalonia has no property features and hides every municipality with fewer than 10 new contracts. A forecast has to be honest about that, and about how little it can improve on simply repeating the last value.',
+    solution: [
+      'A DVC pipeline downloads the Incasòl deposit register, builds a quarterly panel and backtests every model without letting it see the target quarter; the final test period is blocked in code until one single run.',
+      'Twenty-four variants logged to MLflow, from two baselines to a hand-built shrinkage model and gradient boosting. The simplest model that held up was kept.',
+      'A FastAPI service in a container returns the next-quarter rent with an 80% interval and a warning for small municipalities.',
+    ],
+    learned:
+      'On four held-out quarters the chosen model cut the error by 18% against repeating the last rent, almost all of it in small municipalities. Gradient boosting tied it within noise, I tightened my own selection rule after the first run, and the backtest intervals under-covered: all written in the report.',
+  },
+  {
     slug: 'chaos-lab',
     title: 'Chaos Lab',
     tagline: 'Breaks a Kafka order system on purpose, under load, and checks the databases afterwards.',
