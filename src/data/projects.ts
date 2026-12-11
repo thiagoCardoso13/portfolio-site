@@ -14,6 +14,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'rocket-flight-sim',
+    title: 'Rocket Flight Simulator',
+    tagline: 'A Rust flight simulator checked against real rocket flight logs, with its error measured on flights it never saw.',
+    stack: ['Rust', 'Numerical simulation', 'Aerospace', 'Open data', 'GitHub Actions'],
+    image: '/img/rocket-flight-sim.jpg',
+    repo: 'https://github.com/thiagoCardoso13/rocket-flight-sim',
+    demo: 'https://thiagocardoso13.github.io/rocket-flight-sim/',
+    liveLabel: 'Read the report',
+    problem:
+      'A simulator is easy to make look right. The hard part is saying how wrong it is: with what data, against which baseline, and on flights that played no part in tuning it.',
+    solution: [
+      'A 1D flight model in Rust with thrust curves, ISA atmosphere, variable mass and RK4, tested against closed-form solutions before it ever met a real flight.',
+      'Barometer logs from university rocket flights and motor curves from ThrustCurve.org, downloaded at run time because the data page states no licence. The protocol and the split were committed before any comparison.',
+      'One drag scale fitted on five flights, checked on two, then a final test on six untouched flights, run once with a command that refuses to run again.',
+    ],
+    learned:
+      'On the final six flights apogee was off by 11% on average against 19% for a constant drag coefficient, and the error belonged to the rocket, not the flight: all four flights of one rocket missed low. I also tested whether wind could explain the error and decided not to build a 3D model, with the evidence in the repository.',
+  },
+  {
     slug: 'rent-price-model',
     title: 'Catalonia Rent Forecast',
     tagline: 'Forecasts next quarter\'s average rent per municipality from open data, and tests itself on quarters it never saw.',
