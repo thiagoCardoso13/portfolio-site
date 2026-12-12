@@ -14,6 +14,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'job-queue',
+    title: 'Job Queue on PostgreSQL',
+    tagline: 'A job queue written in Go whose delivery guarantees are tested by killing its workers and its database.',
+    stack: ['Go', 'PostgreSQL', 'Concurrency', 'Fault injection', 'Docker', 'GitHub Actions'],
+    image: '/img/job-queue.jpg',
+    repo: 'https://github.com/thiagoCardoso13/job-queue',
+    demo: 'https://thiagocardoso13.github.io/job-queue/',
+    liveLabel: 'Read the report',
+    problem:
+      'Every job queue promises not to lose work. The promise matters when a worker dies halfway through a job, freezes for longer than its lease or the database goes away.',
+    solution: [
+      'Claims with FOR UPDATE SKIP LOCKED, leases with heartbeats and fencing tokens, retries with backoff, dead letters and a completion call that commits the job together with its database writes.',
+      'A harness kills and freezes workers and kills PostgreSQL while 50,000 jobs run, then checks every job and every effect. The protocol was committed first and the final run happened once.',
+      'Before that run the checker was shown to fail on a deliberately broken build.',
+    ],
+    learned:
+      'With 56 workers killed, 34 frozen and 5 database crashes, no job was lost and no effect committed with its job was duplicated, but 189 jobs that wrote outside that transaction did it more than once. Exactly once stops at the edge of the database.',
+  },
+  {
     slug: 'rocket-flight-sim',
     title: 'Rocket Flight Simulator',
     tagline: 'A Rust flight simulator checked against real rocket flight logs, with its error measured on flights it never saw.',
