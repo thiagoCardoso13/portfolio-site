@@ -14,6 +14,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'event-sourced-ledger',
+    title: 'Event-Sourced Bank Ledger',
+    tagline: 'A bank ledger built with event sourcing and CQRS, where the price of each consistency choice is measured.',
+    stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Event sourcing', 'CQRS', 'Docker', 'GitHub Actions'],
+    image: '/img/event-sourced-ledger.jpg',
+    repo: 'https://github.com/thiagoCardoso13/event-sourced-ledger',
+    demo: 'https://thiagocardoso13.github.io/event-sourced-ledger/',
+    liveLabel: 'Read the report',
+    problem:
+      'With event sourcing the balances are a copy built from the events, and that copy can be wrong without raising any error.',
+    solution: [
+      'Append-only events in PostgreSQL, atomic transfers, idempotent commands, snapshots, and a read model that can be rebuilt while it is being read.',
+      'A test reproduces the lost event of a naive projector, and an audit that replays every event compares the result with the read model.',
+      'A script measures what each protection costs, on a fresh database for every run.',
+    ],
+    learned:
+      'Without the ordering lock, three load runs ended with 21, 37 and 16 wrong accounts out of 200. The lock fixed it and cut write throughput with 32 clients to about a third. On a busy account, a lock per account took failed requests from 376 in 10,000 to none.',
+  },
+  {
     slug: 'job-queue',
     title: 'Job Queue on PostgreSQL',
     tagline: 'A job queue written in Go whose delivery guarantees are tested by killing its workers and its database.',
