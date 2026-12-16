@@ -14,6 +14,25 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'feature-flags',
+    title: 'Feature Flag Service',
+    tagline: 'Switch a feature on for a share of users, or off for everyone, in milliseconds and without a deploy.',
+    stack: ['Java', 'Spring Boot', 'PostgreSQL', 'React', 'TypeScript', 'Docker', 'GitHub Actions'],
+    image: '/img/feature-flags.jpg',
+    repo: 'https://github.com/thiagoCardoso13/feature-flags',
+    demo: 'https://feature-flags-fdxb.onrender.com',
+    liveLabel: 'Try the dashboard',
+    problem:
+      'Releasing a risky change to everyone at once means a bad release hurts everyone, and undoing it means another deploy.',
+    solution: [
+      'A service with an API and a dashboard, plus a Java SDK that evaluates flags in memory and receives changes as they are saved.',
+      'Targeting rules on user attributes, then a percentage rollout that is sticky: raising it from 10% to 20% keeps everyone who already had the feature.',
+      'The server and the SDK run the same evaluator, edits carry a version so two people cannot overwrite each other, and every change is in an audit log.',
+    ],
+    learned:
+      'A saved change reached the SDK in 4 ms at the median and under 7 ms at the 99th percentile, measured on one machine, and an evaluation costs about 0.1 microseconds. If the server is unreachable the SDK keeps its last rules, which can be stale: that is the price of never blocking the application.',
+  },
+  {
     slug: 'event-sourced-ledger',
     title: 'Event-Sourced Bank Ledger',
     tagline: 'A bank ledger built with event sourcing and CQRS, where the price of each consistency choice is measured.',
