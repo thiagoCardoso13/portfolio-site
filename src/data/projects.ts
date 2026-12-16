@@ -14,13 +14,31 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'elche-trains-ios',
+    title: 'Elche Trains for iOS',
+    tagline: 'A SwiftUI app and Home Screen widget with the next trains from Elche to Alicante, delays and a time-to-leave reminder.',
+    stack: ['Swift', 'SwiftUI', 'SwiftData', 'WidgetKit', 'XCTest', 'GitHub Actions'],
+    image: '/img/elche-trains-ios.jpg',
+    repo: 'https://github.com/thiagoCardoso13/elche-trains-ios',
+    problem:
+      'I wanted the same train app on iOS without a Mac that could run Xcode, and without keeping a second copy of the timetable pipeline.',
+    solution: [
+      'A Swift package holds the timetable, delay and alert logic with 19 unit tests, separate from the SwiftUI app and the widget.',
+      'The app reuses the timetable the Android repository updates every week, works offline and reads Renfe real-time feeds while it is open.',
+      'GitHub Actions builds it, runs a UI test on an iPhone simulator with a fixed clock, and keeps the screen recording and screenshots.',
+      'Tried on the simulator, not on a physical iPhone, and not on the App Store. The widget shows timetable times only.',
+    ],
+    learned:
+      'SwiftUI, SwiftData and WidgetKit, Swift 6 concurrency, and getting evidence from a simulator I could only reach through CI.',
+  },
+  {
     slug: 'feature-flags',
     title: 'Feature Flag Service',
     tagline: 'Switch a feature on for a share of users, or off for everyone, in milliseconds and without a deploy.',
     stack: ['Java', 'Spring Boot', 'PostgreSQL', 'React', 'TypeScript', 'Docker', 'GitHub Actions'],
     image: '/img/feature-flags.jpg',
     repo: 'https://github.com/thiagoCardoso13/feature-flags',
-    demo: 'https://feature-flags-fdxb.onrender.com',
+    live: 'https://feature-flags-fdxb.onrender.com',
     liveLabel: 'Try the dashboard',
     problem:
       'Releasing a risky change to everyone at once means a bad release hurts everyone, and undoing it means another deploy.',
@@ -39,7 +57,7 @@ export const projects: Project[] = [
     stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Event sourcing', 'CQRS', 'Docker', 'GitHub Actions'],
     image: '/img/event-sourced-ledger.jpg',
     repo: 'https://github.com/thiagoCardoso13/event-sourced-ledger',
-    demo: 'https://thiagocardoso13.github.io/event-sourced-ledger/',
+    live: 'https://thiagocardoso13.github.io/event-sourced-ledger/',
     liveLabel: 'Read the report',
     problem:
       'With event sourcing the balances are a copy built from the events, and that copy can be wrong without raising any error.',
@@ -58,7 +76,7 @@ export const projects: Project[] = [
     stack: ['Go', 'PostgreSQL', 'Concurrency', 'Fault injection', 'Docker', 'GitHub Actions'],
     image: '/img/job-queue.jpg',
     repo: 'https://github.com/thiagoCardoso13/job-queue',
-    demo: 'https://thiagocardoso13.github.io/job-queue/',
+    live: 'https://thiagocardoso13.github.io/job-queue/',
     liveLabel: 'Read the report',
     problem:
       'Every job queue promises not to lose work. The promise matters when a worker dies halfway through a job, freezes for longer than its lease or the database goes away.',
@@ -77,7 +95,7 @@ export const projects: Project[] = [
     stack: ['Rust', 'Numerical simulation', 'Aerospace', 'Open data', 'GitHub Actions'],
     image: '/img/rocket-flight-sim.jpg',
     repo: 'https://github.com/thiagoCardoso13/rocket-flight-sim',
-    demo: 'https://thiagocardoso13.github.io/rocket-flight-sim/',
+    live: 'https://thiagocardoso13.github.io/rocket-flight-sim/',
     liveLabel: 'Read the report',
     problem:
       'A simulator is easy to make look right. The hard part is saying how wrong it is: with what data, against which baseline, and on flights that played no part in tuning it.',
@@ -96,7 +114,7 @@ export const projects: Project[] = [
     stack: ['Python', 'scikit-learn', 'DVC', 'MLflow', 'FastAPI', 'Docker'],
     image: '/img/rent-price-model.jpg',
     repo: 'https://github.com/thiagoCardoso13/rent-price-model',
-    demo: 'https://thiagocardoso13.github.io/rent-price-model/',
+    live: 'https://thiagocardoso13.github.io/rent-price-model/',
     liveLabel: 'Read the report',
     problem:
       'The open rent data for Catalonia has no property features and hides every municipality with fewer than 10 new contracts. A forecast has to be honest about that, and about how little it can improve on simply repeating the last value.',
@@ -115,7 +133,7 @@ export const projects: Project[] = [
     stack: ['Python', 'k6', 'Toxiproxy', 'Docker', 'Kafka', 'PostgreSQL'],
     image: '/img/chaos-lab.jpg',
     repo: 'https://github.com/thiagoCardoso13/chaos-lab',
-    demo: 'https://thiagocardoso13.github.io/chaos-lab/',
+    live: 'https://thiagocardoso13.github.io/chaos-lab/',
     liveLabel: 'Read the report',
     problem:
       'A README can promise that a system survives a broker outage or a crash. Until someone breaks it under load and counts the orders, it is only a claim.',
