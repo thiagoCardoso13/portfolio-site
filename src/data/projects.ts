@@ -14,6 +14,26 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'live-whiteboard',
+    title: 'Live Whiteboard',
+    tagline: 'A whiteboard several people edit at once, that keeps working offline and merges the changes afterwards.',
+    stack: ['TypeScript', 'React', 'WebSockets', 'Yjs (CRDT)', 'Node.js', 'Playwright', 'Docker', 'GitHub Actions'],
+    image: '/img/live-whiteboard.jpg',
+    repo: 'https://github.com/thiagoCardoso13/live-whiteboard',
+    live: 'https://live-whiteboard-gkgl.onrender.com',
+    liveLabel: 'Try the whiteboard',
+    problem:
+      'When two people edit the same thing, one usually overwrites the other, and losing the connection means losing work.',
+    solution: [
+      'The board is a CRDT: each shape and each field merges on its own, and two people typing in one note are merged character by character.',
+      'My own WebSocket server speaks the Yjs sync protocol, with limits on message size, rate, board size and room size.',
+      'Every browser keeps a copy, so edits made offline merge on reconnect and a restarted server gets the board back without a database.',
+      'Undo reverts only your own changes. Browser tests drive two people at once.',
+    ],
+    learned:
+      'With up to 30 people on one board, the 99th percentile from one change to another copy stayed under 10 ms, with server and clients on one machine, so the network is not included. Merging never fails, but two people moving the same shape still end with only one position.',
+  },
+  {
     slug: 'elche-trains-ios',
     title: 'Elche Trains for iOS',
     tagline: 'A SwiftUI app and Home Screen widget with the next trains from Elche to Alicante, delays and a time-to-leave reminder.',
