@@ -14,6 +14,26 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'flight-computer',
+    title: 'Rocket Flight Computer',
+    tagline: 'C++ code that reads a barometer and an accelerometer and decides when a hobby rocket opens its parachutes.',
+    stack: ['C++17', 'Embedded (Cortex-M4 build)', 'Kalman filter', 'CMake', 'AddressSanitizer', 'GitHub Actions'],
+    image: '/img/flight-computer.jpg',
+    repo: 'https://github.com/thiagoCardoso13/flight-computer',
+    live: 'https://thiagocardoso13.github.io/flight-computer/',
+    liveLabel: 'Read the test report',
+    problem:
+      'A parachute that opens late, early or not at all can destroy a rocket, and the sensors that decide it can spike, freeze or die in flight.',
+    solution: [
+      'A flight core with no heap, no exceptions and no RTTI, compiled in CI for a microcontroller.',
+      'A Kalman filter fuses acceleration and pressure; a state machine with lockouts and a backup timer commands the two parachutes.',
+      'A closed-loop simulator injects 11 kinds of sensor fault: a missed command shows up as a hard landing.',
+      'Replay of 12 real flight logs, with pass criteria committed before the first run.',
+    ],
+    learned:
+      'The first run on unseen random seeds found two bugs the development seeds had missed. After fixing them, 12,000 of 12,000 simulated flights are safe and 11 of 12 real logs pass; one opens the drogue 1.5 s early. It has never flown on hardware.',
+  },
+  {
     slug: 'live-whiteboard',
     title: 'Live Whiteboard',
     tagline: 'A whiteboard several people edit at once, that keeps working offline and merges the changes afterwards.',
