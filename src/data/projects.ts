@@ -14,6 +14,26 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'lsm-kv',
+    title: 'LSM-tree Key-Value Store',
+    tagline: 'A database storage engine in Rust, tested by crashing it 119,000 times and flipping every byte of its files.',
+    stack: ['Rust', 'LSM tree', 'Write-ahead log', 'Bloom filters', 'Compaction', 'GitHub Actions'],
+    image: '/img/lsm-kv.jpg',
+    repo: 'https://github.com/thiagoCardoso13/lsm-kv',
+    live: 'https://thiagocardoso13.github.io/lsm-kv/',
+    liveLabel: 'Read the test report',
+    problem:
+      'A store that has to survive a crash must never come back with half a write, a lost write or a wrong answer, and it must stay fast as the data grows.',
+    solution: [
+      'A write-ahead log, an in-memory table, sorted files with bloom filters and a manifest, and leveled compaction that drops deleted keys safely. No dependencies.',
+      'Random workloads with reopens and injected crashes, checked against a plain map: 5,000 runs, 2 million operations, no disagreement.',
+      'A crash at every failpoint of the write path, a flipped byte at every position of every file, and nine deliberate bugs to check the tests notice.',
+      'Benchmarks of the bloom filter, write amplification and the price of syncing every write.',
+    ],
+    learned:
+      'The first run of the deliberate-bug check missed one bug, because no test could crash in the gap between two steps. Adding a crash point there caught it. Bloom filters made lookups of missing keys about 50 times faster.',
+  },
+  {
     slug: 'flight-computer',
     title: 'Rocket Flight Computer',
     tagline: 'C++ code that reads a barometer and an accelerometer and decides when a hobby rocket opens its parachutes.',
